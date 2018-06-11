@@ -115,4 +115,4 @@ class TestScrollView extends Component {
    当组件被装载完成之后会被调用，其处于`render()`函数之后，因此在该钩子函数中修改state会导致组件重新渲染，**一般用于发送网络请求**
 
 通过上面的常用生命周期我们可以得知，我们可以在`constructor()`中初始化当前组件内state，在`componentDidMount()`中发送网络请求，当请求完成之后来更新state，此时state发生变化会引起组件重新渲染，从而请求到的数据会渲染到组件上。
-
+![](http://ww1.sinaimg.cn/large/d8f33188ly1fs70hda0hyj20kk0p0dhq.jpg)
