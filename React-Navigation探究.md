@@ -107,7 +107,7 @@ export default RouteConfig
   *  `headerTitleStyle`: 导航栏的title组件的style
 * `gesturesEnabled`: 是否可以使用手势来消除此屏幕(*在iOS上默认为true，在Android上为false*)
 
-####参数二：StackNavigatorConfig
+#### 参数二：StackNavigatorConfig
 
 ```
 
