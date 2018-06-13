@@ -107,7 +107,7 @@ export default RouteConfig
   *  `headerTitleStyle`: 导航栏的title组件的style
 * `gesturesEnabled`: 是否可以使用手势来消除此屏幕(*在iOS上默认为true，在Android上为false*)
 
-#### 参数二：StackNavigatorConfig
+##### 参数二：StackNavigatorConfig
 
 ```
 
@@ -160,3 +160,223 @@ export default StackNavigationConfig
    * `navigation.push('RouteName')` 无论堆栈导航器中有没有该路由，都会将该路由推送到堆栈导航器中，并返回该页面组件
    * `navigation.goBack()` 返回堆栈导航器中的上一级路由所对应的页面组件
    * `navigation.popToTop()` 返回堆栈导航器中的第一个路由所对应的页面组件
+
+#### TabNavigator
+
+通过`createBottomTabNavigator(RouteConfigs, BottomTabNavigatorConfig)` 方法来返回一个React组件，该组件可以作为应用程序的根组件来使用，也可以配置在StackNavigator中的RouteConfigs中作为一个路由来使用，推荐采取第二种用法。
+
+```
+import React, {Component} from 'react'
+import {Image, StyleSheet} from 'react-native'
+
+import { createBottomTabNavigator } from 'react-navigation'
+import Home from './pages/Home'
+import Live from './pages/Live'
+import Video from './pages/Video'
+import Mine from './pages/Mine'
+// 创建并导出一个React组件
+export default MainTab = createBottomTabNavigator({
+  Home: {
+    screen: Home,
+    navigationOptions: ({navigation}) => ({
+      //这里设置Tabbar不同页面可能会不同的属性
+      tabBarVisible: true,
+      tabBarLabel:'首页',
+      tabBarIcon:(({tintColor, focused}) => {
+        return(
+          <Image
+            source={require('../assets/images/i_home.png')}
+            style={[{tintColor: tintColor},styles.tabbarImage]}
+          />
+        )
+      })
+    })
+  },
+  Live: {
+    screen: Live,
+    navigationOptions: ({navigation}) => ({
+      //这里设置Tabbar不同页面可能会不同的属性
+      tabBarVisible: true,
+      tabBarLabel:'直播',
+      tabBarIcon:(({tintColor, focused}) => {
+        return(
+          <Image
+            source={require('../assets/images/i_live.png')}
+            style={[{tintColor: tintColor},styles.tabbarImage]}
+          />
+        )
+      })
+    })
+  },
+  Video: {
+    screen: Video,
+    navigationOptions: ({navigation}) => ({
+      //这里设置Tabbar不同页面可能会不同的属性
+      tabBarVisible: true,
+      tabBarLabel:'视频',
+      tabBarIcon:(({tintColor, focused}) => {
+        return(
+          <Image
+            source={require('../assets/images/i_video.png')}
+            style={[{tintColor: tintColor},styles.tabbarImage]}
+          />
+        )
+      })
+    })
+  },
+  Mine: {
+    screen: Mine,
+    navigationOptions: ({navigation}) => ({
+      //这里设置Tabbar不同页面可能会不同的属性
+      tabBarVisible: true,
+      tabBarLabel:'我的',
+      tabBarIcon:(({tintColor, focused}) => {
+        return(
+          <Image
+            source={require('../assets/images/i_mine.png')}
+            style={[{tintColor: tintColor},styles.tabbarImage]}
+          />
+        )
+      })
+    })
+  }
+}, {//这里设置的是一般情况下Tabbar共同的属性
+  initialRouteName:'', // 设置默认的页面组件
+  backBehavior:'none', // 按 back 键是否跳转到第一个Tab(首页)， none 为不跳转
+  tabBarOptions:{
+    activeTintColor:'#d81e06', // label和icon的前景色 活跃状态下（选中）
+    inactiveTintColor:'#515151', // label和icon的前景色 不活跃状态下(未选中)
+    labelStyle:{
+        fontSize: 12,
+    } //label的样式
+  }
+})
+
+const styles = StyleSheet.create({
+  navigatorTitle:{
+      fontSize:17,
+      color:'white',
+  },
+  navigator:{
+      backgroundColor:'#d81e06',
+  },
+  tabbarImage:{
+      width:25,
+      height:25,
+      marginBottom:-3,
+  }
+})
+```
+
+#####  参数一：RouteConfigs
+
+* `title`: 可以用作headerTitle和tabBarLabel的后备的通用标题
+* `tabBarVisible`: 当前tabbar是否显示，默认为true
+* `tabBarIcon`: 设置当前tabbar的图标
+* `tabBarLabel`: 设置tabbar的标题
+* `tabBarButtonComponent`: 自定义tabbar button组件
+* `tabBarButtonComponent`: tabbar点击事件，回调函数参数events对象中包含有
+  * `navigation`: screen组件传来的props中的navigation对象
+  *  `defaultHandler `: 默认处理事件
+
+##### 参数二：BottomTabNavigatorConfig
+
+* `initialRouteName`: 设置初始的页面组件(name)，必须是RouteConfigs已注册的页面组件 
+* `order`: 通过一个存有route name的数组来设置选项卡的顺序，根据数组的下标
+* `paths`： 提供routeName到path config的映射，它覆盖routeConfigs中设置的路径
+* `backBehavior`: 按 back 键是否跳转到初始的Tab(首页)， none 为不跳转，默认为跳转到设置的初试页面组件
+* `tabBarOptions`: 具有以下属性的对象
+  * `activeTintColor`: label和icon的前景色 活跃状态下（选中）
+  * `activeBackgroundColor`: 活跃状态下（选中）选项卡的的背景色
+  * `inactiveTintColor`: label和icon的前景色 不活跃状态下(未选中)
+  * `inactiveBackgroundColor`: 不活跃状态下（未选中）选项卡的的背景色
+  * `showLabel`: 是否显示选项卡的Label标题，默认为true显示
+  * `showIcon`: 是否显示选项卡的Icon图标，默认为true显示
+  * `style`: TabBar的样式对象
+  * `labelStyle`: 选项卡的Label样式对象
+  * `tabStyle`: 选项卡的样式对象
+  * `allowFontScaling`: 选项卡Label的大小是否随着字体的大小而改变，默认是true
+
+#### DrawerNavigator
+
+通过`createDrawerNavigator(RouteConfigs, DrawerNavigatorConfig)` 方法来返回一个React组件，该组件可以作为应用程序的根组件来使用，也可以配置在StackNavigator中的RouteConfigs中作为一个路由来使用，推荐采取第二种用法。
+
+```
+import React, {Component} from 'react'
+import {Image, StyleSheet} from 'react-native'
+import { createDrawerNavigator } from 'react-navigation'
+import MainTab from './TabNavigator'
+import About from './pages/About'
+import Help from './pages/Help'
+
+export default MainDraw = createDrawerNavigator({
+  MainTab: {
+    screen: MainTab,
+    navigationOptions: ({navigation}) => ({
+      drawerLabel: '主界面',
+      drawerIcon: (({focused, tintColor}) => {
+        return(
+          <Image
+            source={require('../assets/images/i_home.png')}
+            style={[{tintColor: tintColor},styles.drawerImage]}
+          />
+        )
+      })
+    })
+  },
+  About: {
+    screen: About,
+    navigationOptions: ({navigation}) => ({
+      drawerLabel: '关于',
+      drawerIcon: (({focused, tintColor}) => {
+        return(
+          <Image
+            source={require('../assets/images/i_user.jpg')}
+            style={[{tintColor: tintColor},styles.drawerImage]}
+          />
+        )
+      })
+    })
+  },
+  Help: {
+    screen: Help,
+    navigationOptions: ({navigation}) => ({
+      drawerLabel: '帮助',
+      drawerIcon: (({focused, tintColor}) => {
+        return(
+          <Image
+            source={require('../assets/images/i_live.png')}
+            style={[{tintColor: tintColor},styles.drawerImage]}
+          />
+        )
+      })
+    })
+  },
+}, {
+  drawerWidth: 200, // 抽屉的宽度
+  drawerPosition: 'left', // 抽屉在左边还是右边 默认是左边
+  // contentComponent: CustomDrawerContentComponent,  // 自定义抽屉组件
+  contentOptions: {
+    initialRouteName: MainTab, // 默认页面组件
+    activeTintColor: 'white',  // 选中文字颜色
+    activeBackgroundColor: '#ff8500', // 选中背景颜色
+    inactiveTintColor: '#666',  // 未选中文字颜色
+    inactiveBackgroundColor: '#fff', // 未选中背景颜色
+    style: {  // 样式
+    }
+  }
+})
+
+const styles = StyleSheet.create({
+  drawerImage:{
+      width:25,
+      height:25
+  }
+})
+```
+
+##### 参数一：RouteConfigs
+
+* `title`: 可以用作headerTitle和drawerLabel的后备的通用标题
+* `drawerLabel`: 设置标题内容
+* `drawerIcon`: 设置图标
