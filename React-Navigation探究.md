@@ -1,0 +1,162 @@
+### React Navigation探究
+
+经过了四天的ReactNative基础知识学习之后，可以在一个页面上绘制出想要的组件，而且还可以发送网络请求，得到相应数据之后将其在页面的相关组件上进行展示。但是纵观市面上所有的App，它们都是有多个页面组成的，并且页面之间还可以进行切换，但是从一个页面跳转到另一个页面该怎么办呢？答案就是使用React Navigation 在这里我以一个传统的登录模块来进行讲解，一步步的深入。[学习参考：ReactNavigation文档](https://reactnavigation.org/docs/en/drawer-navigator.html)
+
+#### 安装
+
+在项目中安装`react-navigation `
+
+```
+yarn add react-navigation
+或者
+npm install react-navigation
+```
+
+#### 简介
+
+React Navigation中分为StackNavigator、TabNavigator以及DrawerNavigator三种导航器，它们分别有着不同的作用。
+
+1. **StackNavigator**
+
+   栈导航器，类似于iOS中的UINavigationController，主要是为应用提供了一种在屏幕之间切换并管理导航历史记录的方式。
+
+2. **TabNavigator**
+
+   选项卡导航器，类似于iOS中的UITabBarController，这也是移动开发中最长见的导航方式。
+
+3. **DrawerNavigator**
+
+   抽屉导航器，类似于QQ侧滑栏。
+
+#### StackNavigator
+
+通过`createStackNavigator(RouteConfigs, StackNavigatorConfig) `方法来返回一个React组件，一般我们将返回的这个组件作为应用程序的根组件。
+
+```
+/**
+ * App.js
+ */
+import React, { Component } from 'react';
+import {
+  Platform,
+  StyleSheet,
+  View
+} from 'react-native'
+import { createStackNavigator } from 'react-navigation'
+// 导入自定义的RouteConfigs
+import RouteConfigs from './app/RouteConfig'
+// 导入自定义的StackNavigatorConfig
+import StackNavigatorConfig from './app/StackNavigatorConfig'
+
+const Navigator = createStackNavigator(RouteConfig, StackNavigatorConfig)
+
+export default class App extends Component {
+  
+  render() {
+    return (
+      <Navigator />
+    )
+  }
+}
+```
+
+##### 参数一：RouteConfigs
+
+路由配置，所有栈导航器中所使用的组件都必须在这里进行注册。
+
+```
+import MainDraw from './DrawerNavigator'
+import Login from './pages/Login'
+import About from './pages/About'
+import Help from './pages/Help'
+/*
+   * --- 路由配置 ---
+   * 所有组件都必须在这里注册
+   * 在这里设置的navigationOptions的权限 > 对应页面里面的 static navigationOptions的设置 > StackNavigator()第二个参数里navigationOptions的设置
+   * 该配置文件会在App.js里的StackNavigator(导航组件)里使用。
+*/
+const RouteConfig = {
+  MainDraw: {
+    screen: MainDraw,
+    navigationOptions: ({navigation}) => ({header: null, gesturesEnable: true})// 此处设置了, 会覆盖组件内的`static navigationOptions`设置. 具体参数详见下文 
+  },
+  Login: {
+    screen: Login,
+    navigationOptions: ({navigation}) => ({header: null, gesturesEnable: true})// 此处设置了, 会覆盖组件内的`static navigationOptions`设置. 具体参数详见下文 
+  },
+  About: {
+    screen: About, // 必要的参数,其余都是按需添加
+    path: 'app/About', // 使用url导航时用到, 如 web app 和 Deep Linking
+  },
+  Help: Help // 简写，screen可以省略
+}
+
+export default RouteConfig
+```
+
+**navigationOptions**中属性如下，这里我只捡重点的描述，其余请参考[createStackNavigator](https://reactnavigation.org/docs/en/stack-navigator.html)：
+
+* `title`: 导航栏标题（*可以用作headerTitle的后备字符串的字符串。此外，将用作tabBarLabel（如果嵌套在TabNavigator中）或drawerLabel（如果嵌套在DrawerNavigator中）的后备*）
+* `header`: 导航栏对象，如果设置为null，则导航栏被隐藏
+  * `headerTitle`: 导航栏的标题, 可以是字符串也可以是个组件
+  *  `headerBackTitle`: 左上角的返回键文字, 如果设置为null则隐藏label，默认是上一个页面的title
+  *  `headerBackImage`: 左上角的返回键的图标
+  *  `headerRight`: 设置显示在导航栏右侧的组件
+  *  `headerLeft`: 完全自定义后退按钮
+  *  `headerStyle`: 导航栏的样式
+  *  `headerTitleStyle`: 导航栏的title组件的style
+* `gesturesEnabled`: 是否可以使用手势来消除此屏幕(*在iOS上默认为true，在Android上为false*)
+
+####参数二：StackNavigatorConfig
+
+```
+
+const StackNavigationConfig = {
+    initialRouteName: 'Login', // 设置默认的页面组件，必须是上面已注册的页面组件
+    navigationOptions: {  // 屏幕导航的默认选项, 也可以在组件内用 static navigationOptions 设置(会覆盖此处的设置)
+      headerStyle: {
+        backgroundColor: '#3CB371',
+      },
+      headerTintColor: '#fff',
+      headerTitleStyle: {
+        fontWeight: 'bold'
+      }
+    },
+    mode: 'card',  // 页面切换模式, 左右是card(相当于iOS中的push效果), 上下是modal(相当于iOS中的modal效果)
+    headerMode: 'float',// 导航栏的显示模式, screen: 有渐变透明效果, float: 无透明效果, none: 隐藏导航栏
+    onTransitionStart: () => { console.log('导航栏切换开始') },  // 回调
+    onTransitionEnd: () => { console.log('导航栏切换结束') }  // 回调
+}
+
+export default StackNavigationConfig
+```
+
+**StackNavigatorConfig**中属性如下，具体参考[createStackNavigator](https://reactnavigation.org/docs/en/stack-navigator.html)：
+
+* `initialRouteName`:  设置初始的页面组件(name)，必须是RouteConfigs已注册的页面组件 
+* `initialRouteParams`:  设置初试页面参数
+* `initialRouteKey`:   设置初始路由的可选标识符
+* `navigationOptions`:  设置用于屏幕的默认导航选项，通常我们希望可以在多个页面上以类似的方式配置标题栏就在这里设置
+* `paths`: RouteConfigs里面路径设置的映射
+* `mode`: 页面切换模式 
+  * `card`:  普通app常用的左右切换 (*使用标准的iOS和Android屏幕转换，这是默认设置*)
+  * `modal`:  上下切换 (*使屏幕从底部滑入这是一种常见的iOS模式只适用于iOS，对Android没有影响*)
+* `headerMode`:  导航栏的显示模式
+  * `float`:  无透明效果
+  * `screen`:  有渐变透明效果
+  * `none`:  隐藏导航栏
+* `onTransitionStart`:  导航栏开始切换回调
+* `onTransitionEnd`:  导航栏结束切换回调
+
+#### 关键点
+
+1. **navigationOptions优先级**
+
+   设置在RouteConfigs中的navigationOptions的优先级>设置在页面组件内的navigationOptions的优先级>设置在StackNavigatorConfig中的navigationOptions的优先级
+
+2. **页面跳转**
+
+   * `navigation.navigate('RouteName') ` 若堆栈导航器中没有该路由，则将该路由推送到堆栈导航器中，并返回该页面组件；若堆栈导航器中已存在该路由，则返回堆栈导航器中现有的页面组件，并销毁该页面组件之后加入进来的页面组件
+   * `navigation.push('RouteName')` 无论堆栈导航器中有没有该路由，都会将该路由推送到堆栈导航器中，并返回该页面组件
+   * `navigation.goBack()` 返回堆栈导航器中的上一级路由所对应的页面组件
+   * `navigation.popToTop()` 返回堆栈导航器中的第一个路由所对应的页面组件
