@@ -98,13 +98,13 @@ export default RouteConfig
 
 * `title`: 导航栏标题（*可以用作headerTitle的后备字符串的字符串。此外，将用作tabBarLabel（如果嵌套在TabNavigator中）或drawerLabel（如果嵌套在DrawerNavigator中）的后备*）
 * `header`: 导航栏对象，如果设置为null，则导航栏被隐藏
-  * `headerTitle`: 导航栏的标题, 可以是字符串也可以是个组件
-  *  `headerBackTitle`: 左上角的返回键文字, 如果设置为null则隐藏label，默认是上一个页面的title
-  *  `headerBackImage`: 左上角的返回键的图标
-  *  `headerRight`: 设置显示在导航栏右侧的组件
-  *  `headerLeft`: 完全自定义后退按钮
-  *  `headerStyle`: 导航栏的样式
-  *  `headerTitleStyle`: 导航栏的title组件的style
+* `headerTitle`: 导航栏的标题, 可以是字符串也可以是个组件
+* `headerBackTitle`: 左上角的返回键文字, 如果设置为null则隐藏label，默认是上一个页面的title
+* `headerBackImage`: 左上角的返回键的图标
+* `headerRight`: 设置显示在导航栏右侧的组件
+* `headerLeft`: 完全自定义后退按钮
+* `headerStyle`: 导航栏的样式
+* `headerTitleStyle`: 导航栏的title组件的style
 * `gesturesEnabled`: 是否可以使用手势来消除此屏幕(*在iOS上默认为true，在Android上为false*)
 
 ##### 参数二：StackNavigatorConfig
@@ -380,3 +380,23 @@ const styles = StyleSheet.create({
 * `title`: 可以用作headerTitle和drawerLabel的后备的通用标题
 * `drawerLabel`: 设置标题内容
 * `drawerIcon`: 设置图标
+
+##### 参数二: DrawerNavigatorConfig
+
+* `drawerWidth`: 抽屉的宽度
+* `drawerPosition`: 抽屉的位置，`left`和`right`，默认是`left`
+* `useNativeAnimations`: 是否启用原生动画，默认是`true`
+* `drawerBackgroundColor`:  抽屉的背景颜色，默认是`white`
+* `initialRouteName`: 初试路由Name
+* `order`: 通过一个存有route name的数组来设置选项卡的顺序，根据数组的下标
+* `paths`： 提供routeName到path config的映射，它覆盖routeConfigs中设置的路径
+* `backBehavior`: 按 back 键是否跳转到初始的Tab(首页)， none 为不跳转，默认为跳转到设置的初试页面组件
+* `contentComponent`: 自定义抽屉组件
+* `contentOptions`:  DrawerItems的内容选项
+  * `items`: 重写路由数组
+  * `activeItemKey`: 活动路由的key
+  * `activeTintColor`:  label和icon的前景色 活跃状态下（选中）
+  * `activeBackgroundColor`: 活跃状态下（选中）label的背景色
+  * `inactiveTintColor`: label和icon的前景色 不活跃状态下(未选中)
+  * `inactiveBackgroundColor`: 不活跃状态下（未选中）label的背景色
+  * `onItemPress(route)`: item被点击时的事件
