@@ -170,8 +170,22 @@ yarn add jpush-react-native jcore-react-native --save
   ```
   import JPushModule from 'jpush-react-native'
   ...
-  // setAlias有三个参数，第一个是你要推送的别名，要注册到极光的，第二和第三个分别是设置成功的回调、设置失败的回调
-  JPushModule.setAlias('设置的别名'，(success) => {}, (error) => {})
+  // setAlias有两个参数，第一个是你要推送的别名，要注册到极光的，第二个是设置结果的回调
+  JPushModule.setAlias('你要设置为Alias', (success, error) => {
+      if (error) {
+          console.warn('Alias设置失败')
+      } else {
+          console.warn('Alias设置成功')
+      }
+  })
+  // setTags有两个参数，第一个是你要推送的标签数组，要注册到极光的，第二个是设置结果的回调
+  JPushModule.setTags(['Tags1', 'Tags2'], (success, error) => {
+      if (error) {
+      	console.warn('Tags设置失败')
+      } else {
+      	console.warn('Tags设置成功')
+      }
+  })
   ```
 
 #### 参考
