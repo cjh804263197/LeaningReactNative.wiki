@@ -1,8 +1,12 @@
 #### 什么是MobX
 
-[参考文档](https://cn.mobx.js.org/)
+##### 官方图
 
 ![](https://cn.mobx.js.org/flow.png)
+
+##### 网图
+
+![](https://user-gold-cdn.xitu.io/2017/12/23/16083ac837fce53f?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
 
 #### 安装
 
@@ -85,6 +89,7 @@ observable(value)
    numbers.push(4);
    // 输出 '10'
    
+   // 清理autorun 
    disposer();
    numbers.push(5);
    // 不会再输出任何值。`sum` 不会再重新计算。
@@ -193,4 +198,88 @@ observable(value)
    @action.bound classMethod() {}
    ```
 
-   
+2. **异步action**
+
+   **action只能影响正在运行的函数，而无法影响当前函数调用的异步操作** 。`action` 包装/装饰器只会对当前运行的函数作出反应，而不会对当前运行函数所调用的函数（不包含在当前函数之内）作出反应 ，也就是说promise的`then`或`async`语句，并且在回调函数中某些状态改变了，这些回调函数也应该包装在`action`中。
+
+   * 第一种方案，使用`action`关键字来包装promises的回调函数。
+
+     ```
+     // 第一种写法
+     class Store {
+         @observable githubProjects = []
+         @observable state = "pending" // "pending" / "done" / "error"
+     
+         @action
+         fetchProjects() {
+             this.githubProjects = []
+             this.state = "pending"
+             fetchGithubProjectsSomehow().then(
+                 // 内联创建的动作
+                 action("fetchSuccess", projects => {
+                     const filteredProjects = somePreprocessing(projects)
+                     this.githubProjects = filteredProjects
+                     this.state = "done"
+                 }),
+                 // 内联创建的动作
+                 action("fetchError", error => {
+                     this.state = "error"
+                 })
+             )
+         }
+     }
+     
+     
+     // 第二种写法
+     class Store {
+         @observable githubProjects = []
+         @observable state = "pending" // "pending" / "done" / "error"
+     
+         @action
+         fetchProjects() {
+             this.githubProjects = []
+             this.state = "pending"
+             fetchGithubProjectsSomehow().then(
+                 projects => {
+                     const filteredProjects = somePreprocessing(projects)
+                     // 将修改放入一个异步动作中
+                     runInAction(() => {
+                         this.githubProjects = filteredProjects
+                         this.state = "done"
+                      })
+                 },
+                 error => {
+                 	runInAction(() => {
+                     	this.state = "error"
+                     })
+                 }
+             )
+         }
+     }
+     ```
+
+   * 第二种方案，用async function来处理业务，那么我们可以使用runInAction这个API来解决之前的问题 。
+
+     ```
+     import {observable, action, useStrict, runInAction} from 'mobx';
+     useStrict(true);
+     
+     class Store {
+       @observable name = '';
+       @action load = async () => {
+         const data = await getData();
+         // await之后，修改状态需要动作
+         runInAction(() => {
+           this.name = data.name;
+         });
+       }
+     }
+     ```
+
+#### 参考
+
+[参考文档](https://cn.mobx.js.org/)
+
+[参考博客: Mobx使用详解](https://www.jianshu.com/p/505d9d9fe36a)
+
+[参考博客: 用React-Native+Mobx做一个迷你水果商城APP](https://juejin.im/post/5a3f06cd6fb9a044fe4693bc)
