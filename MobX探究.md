@@ -275,6 +275,10 @@ observable(value)
        }
      }
      ```
+#### Demo
+![](http://ww1.sinaimg.cn/large/d8f33188ly1fsazdpts8ug20dh0pb7wh.gif)
+
+[项目地址](https://github.com/cjh804263197/LeaningReactNative/tree/5e5e24cc8967930129451f5ce8f8d442a95d04c0)
 
 #### 参考
 
