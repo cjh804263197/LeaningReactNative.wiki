@@ -1,6 +1,6 @@
 ### React Navigation探究
 
-经过了四天的ReactNative基础知识学习之后，可以在一个页面上绘制出想要的组件，而且还可以发送网络请求，得到相应数据之后将其在页面的相关组件上进行展示。但是纵观市面上所有的App，它们都是有多个页面组成的，并且页面之间还可以进行切换，但是从一个页面跳转到另一个页面该怎么办呢？答案就是使用React Navigation 在这里我以一个传统的登录模块来进行讲解，一步步的深入。[学习参考：ReactNavigation文档](https://reactnavigation.org/docs/en/drawer-navigator.html)
+经过了四天的ReactNative基础知识学习之后，可以在一个页面上绘制出想要的组件，而且还可以发送网络请求，得到相应数据之后将其在页面的相关组件上进行展示。但是纵观市面上所有的App，它们都是有多个页面组成的，并且页面之间还可以进行切换，但是从一个页面跳转到另一个页面该怎么办呢？答案就是使用React Navigation 在这里我以一个传统的登录模块来进行讲解，一步步的深入。
 
 #### 安装
 
@@ -400,3 +400,28 @@ const styles = StyleSheet.create({
   * `inactiveTintColor`: label和icon的前景色 不活跃状态下(未选中)
   * `inactiveBackgroundColor`: 不活跃状态下（未选中）label的背景色
   * `onItemPress(route)`: item被点击时的事件
+  * `itemsContainerStyle`: item的容器样式
+  * `itemStyle`: item样式对象(包含图标或标签)
+  * `labelStyle`: 当您的标签是字符串时，样式对象覆盖容器部分中的文本样式
+  * `activeLabelStyle`: 自定义激活状态下Label的样式
+  * `inactiveLabelStyle`: 自定义未激活状态下Label的样式
+  * `iconContainerStyle`: 图标容器的样式
+
+#### Demo
+
+![](http://ww1.sinaimg.cn/large/d8f33188ly1fs8m1wwhvfg20dk0qyb2c.gif)
+
+![](http://ww1.sinaimg.cn/large/d8f33188ly1fs9r7i514tg20dh0pbhdt.gif)
+
+[项目1地址](https://github.com/cjh804263197/LeaningReactNative/tree/7f69b6f9659e821239bbff034e7241a4c8c14171)
+
+[项目2地址](https://github.com/cjh804263197/LeaningReactNative/tree/2a5ee098fadb94c2cbf3021da7cae46e5b75a6f7)
+
+#### 参考
+
+[参考：ReactNavigation官方文档](https://reactnavigation.org/docs/en/drawer-navigator.html)
+
+[参考：ReactNavigation中文文档](https://reactnavigation.org/docs/zh-Hans/getting-started.html)
+
+[参考博客：react-navigation 使用详解（基础篇）](https://blog.csdn.net/u013718120/article/details/72357698)
+
