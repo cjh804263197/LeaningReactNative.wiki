@@ -217,4 +217,5 @@ return (
 ```
 
 获取到onChange以及value后，将其绑定在TextInput组件的onChangeText和value上。（TextInput可以替换为其他的组件，但是替换的组件一定要有value和onChange属性）
+**未完待续~**
 
